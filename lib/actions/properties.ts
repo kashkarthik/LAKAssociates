@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { requireRole } from "@/lib/auth/roles";
+import { isRealAddress } from "@/lib/address/validate";
 import type { ActionState } from "@/lib/actions/types";
 
 export async function createProperty(
@@ -23,6 +24,12 @@ export async function createProperty(
 
   if (!name || !addressLine1 || !city || !state || !zip) {
     return { error: "Name, address, city, state, and zip are required." };
+  }
+
+  if (!(await isRealAddress({ addressLine1, city, state, zip }))) {
+    return {
+      error: "We couldn't find that address. Double check the street, city, state, and zip.",
+    };
   }
 
   const { data: property, error } = await supabase
@@ -73,6 +80,12 @@ export async function updateProperty(
 
   if (!name || !addressLine1 || !city || !state || !zip) {
     return { error: "Name, address, city, state, and zip are required." };
+  }
+
+  if (!(await isRealAddress({ addressLine1, city, state, zip }))) {
+    return {
+      error: "We couldn't find that address. Double check the street, city, state, and zip.",
+    };
   }
 
   const { error } = await supabase

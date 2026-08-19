@@ -103,11 +103,15 @@
       "Bash(curl -s -o /dev/null -w \"%{http_code}\\\\n\" http://localhost:3000)",
       "Bash(node scripts/test-property-mgmt.mjs)",
       "Bash(node scripts/test-property-mgmt-ui.mjs)",
-      "Bash(rm -f scripts/test-property-mgmt.mjs scripts/test-property-mgmt-ui.mjs /tmp/prop-page.png)"
+      "Bash(rm -f scripts/test-property-mgmt.mjs scripts/test-property-mgmt-ui.mjs /tmp/prop-page.png)",
+      "Bash(curl -s \"https://geocoding.geo.census.gov/geocoder/locations/address?street=1600+Amphitheatre+Parkway&city=Mountain+View&state=CA&zip=94043&benchmark=Public_AR_Current&format=json\")",
+      "Bash(curl -s \"https://geocoding.geo.census.gov/geocoder/locations/address?street=999+Fake+Nonexistent+Street&city=Nowhere&state=CA&zip=00000&benchmark=Public_AR_Current&format=json\")",
+      "Bash(rm -f /tmp/test-address.mjs)"
     ],
     "additionalDirectories": [
       "/Users/kaushikkarthikeyan/LAKassoc/app/landlord/maintenance",
-      "/Users/kaushikkarthikeyan/LAKassoc/app/vendor/maintenance"
+      "/Users/kaushikkarthikeyan/LAKassoc/app/vendor/maintenance",
+      "/private/tmp"
     ]
   }
 }
