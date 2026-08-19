@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { InviteTenantDialog } from "@/components/properties/invite-tenant-dialog";
+import { VacateLeaseDialog } from "@/components/properties/vacate-lease-dialog";
 import { UploadLeaseDocumentForm } from "@/components/documents/upload-lease-document-form";
 import { DownloadDocumentButton } from "@/components/documents/download-document-button";
 
@@ -46,10 +47,17 @@ export function UnitCard({
 
         {lease ? (
           <div className="space-y-2">
-            <p>
-              Tenant: <span className="font-medium">{lease.tenant.full_name}</span> · $
-              {(lease.monthly_rent_cents / 100).toLocaleString()}/mo
-            </p>
+            <div className="flex items-center justify-between gap-2">
+              <p>
+                Tenant: <span className="font-medium">{lease.tenant.full_name}</span> · $
+                {(lease.monthly_rent_cents / 100).toLocaleString()}/mo
+              </p>
+              <VacateLeaseDialog
+                leaseId={lease.id}
+                propertyId={propertyId}
+                tenantName={lease.tenant.full_name}
+              />
+            </div>
             {lease.documents.length > 0 && (
               <ul className="space-y-0.5">
                 {lease.documents.map((doc) => (

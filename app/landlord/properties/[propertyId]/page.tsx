@@ -4,6 +4,8 @@ import { createClient } from "@/lib/supabase/server";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { AddUnitForm } from "@/components/properties/add-unit-form";
 import { UnitCard } from "@/components/properties/unit-card";
+import { EditPropertyDialog } from "@/components/properties/edit-property-dialog";
+import { DeletePropertyDialog } from "@/components/properties/delete-property-dialog";
 
 export default async function PropertyDetailPage({
   params,
@@ -86,13 +88,19 @@ export default async function PropertyDetailPage({
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-xl font-semibold">{property.name}</h1>
-        <p className="text-muted-foreground">
-          {property.address_line1}
-          {property.address_line2 ? `, ${property.address_line2}` : ""}, {property.city},{" "}
-          {property.state} {property.zip}
-        </p>
+      <div className="flex items-start justify-between gap-4">
+        <div>
+          <h1 className="text-xl font-semibold">{property.name}</h1>
+          <p className="text-muted-foreground">
+            {property.address_line1}
+            {property.address_line2 ? `, ${property.address_line2}` : ""}, {property.city},{" "}
+            {property.state} {property.zip}
+          </p>
+        </div>
+        <div className="flex shrink-0 items-center gap-2">
+          <EditPropertyDialog property={property} />
+          <DeletePropertyDialog propertyId={property.id} />
+        </div>
       </div>
 
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">

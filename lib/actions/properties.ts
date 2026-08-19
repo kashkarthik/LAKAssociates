@@ -55,6 +55,97 @@ export async function createProperty(
   redirect(`/landlord/properties/${property.id}`);
 }
 
+export async function updateProperty(
+  propertyId: string,
+  _prevState: ActionState,
+  formData: FormData,
+): Promise<ActionState> {
+  const landlord = await requireRole("landlord");
+  const supabase = await createClient();
+
+  const name = String(formData.get("name") ?? "").trim();
+  const addressLine1 = String(formData.get("addressLine1") ?? "").trim();
+  const addressLine2 = String(formData.get("addressLine2") ?? "").trim();
+  const city = String(formData.get("city") ?? "").trim();
+  const state = String(formData.get("state") ?? "").trim();
+  const zip = String(formData.get("zip") ?? "").trim();
+  const notes = String(formData.get("notes") ?? "").trim();
+
+  if (!name || !addressLine1 || !city || !state || !zip) {
+    return { error: "Name, address, city, state, and zip are required." };
+  }
+
+  const { error } = await supabase
+    .from("properties")
+    .update({
+      name,
+      address_line1: addressLine1,
+      address_line2: addressLine2 || null,
+      city,
+      state,
+      zip,
+      notes: notes || null,
+    })
+    .eq("id", propertyId)
+    .eq("landlord_id", landlord.id);
+
+  if (error) return { error: error.message };
+
+  revalidatePath(`/landlord/properties/${propertyId}`);
+  revalidatePath("/landlord/dashboard");
+  return { error: null };
+}
+
+export async function deleteProperty(propertyId: string): Promise<ActionState> {
+  const landlord = await requireRole("landlord");
+  const supabase = await createClient();
+
+  // units -> properties and leases -> units both cascade on delete, so a
+  // lease with no maintenance/payment history yet (e.g. a brand-new
+  // tenancy) would otherwise vanish -- along with its documents -- with no
+  // error at all. Block on ANY lease ever having existed here (active or
+  // ended), not just ones with a Postgres FK actually in the way.
+  const { data: units } = await supabase.from("units").select("id").eq("property_id", propertyId);
+  const unitIds = (units ?? []).map((u) => u.id);
+
+  if (unitIds.length) {
+    const { data: anyLease } = await supabase
+      .from("leases")
+      .select("id")
+      .in("unit_id", unitIds)
+      .limit(1)
+      .maybeSingle();
+
+    if (anyLease) {
+      return {
+        error:
+          "This property has tenant history on record and can't be deleted, to avoid losing lease records. Remove it from a state where no unit has ever had a tenant if you really need to delete it.",
+      };
+    }
+  }
+
+  const { error } = await supabase
+    .from("properties")
+    .delete()
+    .eq("id", propertyId)
+    .eq("landlord_id", landlord.id);
+
+  if (error) {
+    // Postgres foreign-key violation: maintenance or payment history exists
+    // that isn't safe to cascade-delete silently (belt-and-suspenders with
+    // the lease check above, which covers the same cases plus more).
+    if (error.code === "23503") {
+      return {
+        error: "This property has maintenance requests or payment history on record and can't be deleted.",
+      };
+    }
+    return { error: error.message };
+  }
+
+  revalidatePath("/landlord/dashboard");
+  return { error: null };
+}
+
 export async function addUnit(
   propertyId: string,
   _prevState: ActionState,

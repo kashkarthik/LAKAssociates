@@ -48,6 +48,15 @@ export async function inviteTenant(
 
   if (!unit) return { error: "Unit not found." };
 
+  const { data: activeLease } = await supabase
+    .from("leases")
+    .select("id")
+    .eq("unit_id", unitId)
+    .eq("status", "active")
+    .maybeSingle();
+
+  if (activeLease) return { error: "This unit already has an active tenant. End that tenancy first." };
+
   const admin = createAdminClient();
   const { data: invited, error: inviteError } = await admin.auth.admin.inviteUserByEmail(email, {
     data: { role: "tenant", full_name: fullName },
