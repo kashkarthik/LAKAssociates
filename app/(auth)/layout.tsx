@@ -13,7 +13,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
       />
       <div className="absolute inset-0 -z-10 bg-[#14211c]/55" />
 
-      <p className="font-heading text-sm font-semibold tracking-tight text-white/90">LAKAssoc</p>
+      <p className="font-heading text-2xl font-semibold tracking-tight text-white/90">LAK Associates</p>
       <div className="w-full max-w-sm">{children}</div>
     </main>
   );

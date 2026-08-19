@@ -1,4 +1,4 @@
-# LAKAssoc Property Management Portal
+# LAK Associates Property Management Portal
 
 Phase 1 MVP: landlord + tenant portal with properties, maintenance
 requests, lease documents, and 1:1 chat. See `CLAUDE.md` for architecture

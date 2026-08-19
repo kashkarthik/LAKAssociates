@@ -44,9 +44,20 @@ export default function NewPropertyPage() {
               <Input id="zip" name="zip" required />
             </div>
           </div>
+          <div className="grid grid-cols-2 gap-3">
+            <div className="space-y-2">
+              <Label htmlFor="bedrooms">Bedrooms (optional)</Label>
+              <Input id="bedrooms" name="bedrooms" type="number" min={0} step={1} />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="bathrooms">Bathrooms (optional)</Label>
+              <Input id="bathrooms" name="bathrooms" type="number" min={0} step={0.5} />
+            </div>
+          </div>
           <div className="space-y-2">
             <Label htmlFor="notes">Notes (optional)</Label>
             <Textarea id="notes" name="notes" rows={3} />
+            <p className="text-xs text-muted-foreground">Only visible to you, never to tenants.</p>
           </div>
           {state.error && <p className="text-sm text-destructive">{state.error}</p>}
         </CardContent>

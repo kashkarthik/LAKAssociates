@@ -20,8 +20,8 @@ export default function Home() {
 
       <div className="flex flex-col gap-8 px-8 pt-24 pb-20 sm:px-14 sm:pb-24">
         <div className="max-w-xl space-y-4">
-          <p className="font-heading text-sm font-semibold tracking-tight text-white/80">
-            LAKAssoc
+          <p className="font-heading text-xl font-semibold tracking-tight text-white/80 sm:text-2xl">
+            LAK Associates
           </p>
           <h1 className="text-4xl font-semibold text-white sm:text-5xl">
             Property management, in one place.

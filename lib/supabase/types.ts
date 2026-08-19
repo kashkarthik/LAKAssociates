@@ -68,7 +68,6 @@ export interface Database {
           city: string;
           state: string;
           zip: string;
-          notes: string | null;
           created_at: string;
         };
         Insert: Partial<Database["public"]["Tables"]["properties"]["Row"]> & {
@@ -80,6 +79,18 @@ export interface Database {
           zip: string;
         };
         Update: Partial<Database["public"]["Tables"]["properties"]["Row"]>;
+        Relationships: [];
+      };
+      property_notes: {
+        Row: {
+          property_id: string;
+          notes: string;
+          updated_at: string;
+        };
+        Insert: Partial<Database["public"]["Tables"]["property_notes"]["Row"]> & {
+          property_id: string;
+        };
+        Update: Partial<Database["public"]["Tables"]["property_notes"]["Row"]>;
         Relationships: [];
       };
       units: {

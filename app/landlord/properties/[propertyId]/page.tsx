@@ -24,6 +24,15 @@ export default async function PropertyDetailPage({
 
   if (!property) notFound();
 
+  // Landlord-only: property_notes has no tenant RLS policy at all, so this
+  // query is safe even if a tenant-facing page ever copies this pattern by
+  // mistake -- there's simply nothing for RLS to return them.
+  const { data: propertyNotes } = await supabase
+    .from("property_notes")
+    .select("notes")
+    .eq("property_id", propertyId)
+    .maybeSingle();
+
   const { data: units } = await supabase
     .from("units")
     .select("id, unit_label, bedrooms, bathrooms")
@@ -88,20 +97,22 @@ export default async function PropertyDetailPage({
 
   return (
     <div className="space-y-6">
-      <div className="flex items-start justify-between gap-4">
-        <div>
-          <h1 className="text-xl font-semibold">{property.name}</h1>
-          <p className="text-muted-foreground">
-            {property.address_line1}
-            {property.address_line2 ? `, ${property.address_line2}` : ""}, {property.city},{" "}
-            {property.state} {property.zip}
-          </p>
-        </div>
-        <div className="flex shrink-0 items-center gap-2">
-          <EditPropertyDialog property={property} />
-          <DeletePropertyDialog propertyId={property.id} />
-        </div>
-      </div>
+      <Card>
+        <CardContent className="flex items-start justify-between gap-4">
+          <div>
+            <h1 className="font-heading text-xl font-semibold">{property.name}</h1>
+            <p className="text-muted-foreground">
+              {property.address_line1}
+              {property.address_line2 ? `, ${property.address_line2}` : ""}, {property.city},{" "}
+              {property.state} {property.zip}
+            </p>
+          </div>
+          <div className="flex shrink-0 items-center gap-2">
+            <EditPropertyDialog property={{ ...property, notes: propertyNotes?.notes ?? null }} />
+            <DeletePropertyDialog propertyId={property.id} />
+          </div>
+        </CardContent>
+      </Card>
 
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         {(units ?? []).map((unit) => (

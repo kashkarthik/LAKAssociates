@@ -1,8 +1,8 @@
 @AGENTS.md
 
-# LAKAssoc Property Management Portal
+# LAK Associates Property Management Portal
 
-Property management portal for LAKAssoc (landlords, tenants, and — in
+Property management portal for LAK Associates (landlords, tenants, and — in
 Phase 2 — service providers). See `.claude/plans/scalable-spinning-fern.md`
 in the original working session for the full Phase 1 build plan; this file
 is the quick-reference for anyone (human or agent) picking the code back up.

@@ -21,6 +21,8 @@ export async function createProperty(
   const state = String(formData.get("state") ?? "").trim();
   const zip = String(formData.get("zip") ?? "").trim();
   const notes = String(formData.get("notes") ?? "").trim();
+  const bedrooms = formData.get("bedrooms") ? Number(formData.get("bedrooms")) : null;
+  const bathrooms = formData.get("bathrooms") ? Number(formData.get("bathrooms")) : null;
 
   if (!name || !addressLine1 || !city || !state || !zip) {
     return { error: "Name, address, city, state, and zip are required." };
@@ -42,7 +44,6 @@ export async function createProperty(
       city,
       state,
       zip,
-      notes: notes || null,
     })
     .select("id")
     .single();
@@ -51,12 +52,19 @@ export async function createProperty(
 
   // Every property starts with one default unit so single-family homes
   // work with zero extra steps; multi-unit buildings can add more units
-  // from the property detail page.
+  // (with their own bed/bath counts) from the property detail page.
   const { error: unitError } = await supabase
     .from("units")
-    .insert({ property_id: property.id, unit_label: "Main" });
+    .insert({ property_id: property.id, unit_label: "Main", bedrooms, bathrooms });
 
   if (unitError) return { error: unitError.message };
+
+  if (notes) {
+    const { error: notesError } = await supabase
+      .from("property_notes")
+      .insert({ property_id: property.id, notes });
+    if (notesError) return { error: notesError.message };
+  }
 
   revalidatePath("/landlord/dashboard");
   redirect(`/landlord/properties/${property.id}`);
@@ -97,12 +105,16 @@ export async function updateProperty(
       city,
       state,
       zip,
-      notes: notes || null,
     })
     .eq("id", propertyId)
     .eq("landlord_id", landlord.id);
 
   if (error) return { error: error.message };
+
+  const { error: notesError } = await supabase
+    .from("property_notes")
+    .upsert({ property_id: propertyId, notes, updated_at: new Date().toISOString() });
+  if (notesError) return { error: notesError.message };
 
   revalidatePath(`/landlord/properties/${propertyId}`);
   revalidatePath("/landlord/dashboard");

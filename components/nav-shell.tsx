@@ -27,8 +27,8 @@ export function NavShell({
       <header className="border-b border-border bg-card">
         <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
           <div className="flex items-center gap-8">
-            <span className="font-heading text-lg font-semibold tracking-tight text-foreground">
-              LAKAssoc
+            <span className="font-heading text-2xl font-semibold tracking-tight text-foreground">
+              LAK Associates
             </span>
             <nav className="flex gap-5 text-sm font-medium text-muted-foreground">
               {links.map((link) => (

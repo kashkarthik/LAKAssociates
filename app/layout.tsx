@@ -18,7 +18,7 @@ const ptSans = PT_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "LAKAssoc Property Management",
+  title: "LAK Associates Property Management",
   description: "Property management portal for landlords, tenants, and service providers.",
 };
 

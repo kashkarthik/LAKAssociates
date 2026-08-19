@@ -106,7 +106,16 @@
       "Bash(rm -f scripts/test-property-mgmt.mjs scripts/test-property-mgmt-ui.mjs /tmp/prop-page.png)",
       "Bash(curl -s \"https://geocoding.geo.census.gov/geocoder/locations/address?street=1600+Amphitheatre+Parkway&city=Mountain+View&state=CA&zip=94043&benchmark=Public_AR_Current&format=json\")",
       "Bash(curl -s \"https://geocoding.geo.census.gov/geocoder/locations/address?street=999+Fake+Nonexistent+Street&city=Nowhere&state=CA&zip=00000&benchmark=Public_AR_Current&format=json\")",
-      "Bash(rm -f /tmp/test-address.mjs)"
+      "Bash(rm -f /tmp/test-address.mjs)",
+      "Bash(node scripts/screenshot-brand.mjs)",
+      "Bash(rm -f /Users/kaushikkarthikeyan/LAKassoc/scripts/screenshot-brand.mjs /tmp/screenshot-brand.mjs /tmp/landing.png /tmp/login.png)",
+      "Bash(curl -s \"https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=1600+Amphitheatre+Pkwy+Mountain+View+CA&benchmark=Public_AR_Current&format=json\")",
+      "Bash(python3 -m json.tool)",
+      "Bash(curl -s \"https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=1600+Pennsylvania+Ave&benchmark=Public_AR_Current&format=json\")",
+      "Bash(python3 -c \"import json,sys; d=json.load\\(sys.stdin\\); print\\([m['matchedAddress'] for m in d['result']['addressMatches']]\\)\")",
+      "Bash(curl -s \"https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=1600+Pennsylvania&benchmark=Public_AR_Current&format=json\")",
+      "Bash(python3 -c \"import json,sys; d=json.load\\(sys.stdin\\); print\\(len\\(d['result']['addressMatches']\\)\\)\")",
+      "Bash(curl -s \"https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=100+Main+St+Chicago&benchmark=Public_AR_Current&format=json\")"
     ],
     "additionalDirectories": [
       "/Users/kaushikkarthikeyan/LAKassoc/app/landlord/maintenance",
